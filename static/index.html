@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirror（镜）</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="mobile-app">
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-copy">
+        <p class="brand-mark" aria-hidden="true">◐</p>
+        <p class="welcome-kicker">一段只属于你的安静对话</p>
+        <h1>开始前的小设置</h1>
+        <p>给这段对话一个称呼。跳过也可以，之后随时能改。</p>
+      </div>
+      <form id="profile-form" class="name-form">
+        <label for="companion-name">你想怎么称呼这位陪伴者？</label>
+        <input id="companion-name" maxlength="20" placeholder="默认叫 Mirror，例如：小镜、树洞、晚风" autocomplete="off">
+        <label for="age-group">我的年龄段（可跳过）</label>
+        <select id="age-group" aria-describedby="age-note">
+          <option value="unknown">暂不选择</option>
+          <option value="minor">13–17 岁</option>
+          <option value="adult">18 岁及以上</option>
+        </select>
+        <p id="age-note" class="form-note">只用于在高危时给出更合适的安全提醒；不会自动通知家长、学校或其他人。</p>
+        <button type="submit">开始聊天</button>
+        <p id="welcome-error" class="error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="app" class="app-screen hidden">
+      <header class="app-bar">
+        <button id="profile-button" class="avatar" type="button" aria-label="修改陪伴者名称">◐</button>
+        <div><h1 id="companion-title">Mirror</h1><p>在这里</p></div>
+        <button id="memory-button" class="icon-button" type="button" aria-label="我的资料与隐私">◌</button>
+        <button id="new-chat" class="icon-button" type="button" aria-label="开始新一段">＋</button>
+      </header>
+
+      <section id="chat" class="chat" aria-live="polite">
+        <div id="messages" class="messages">
+          <p class="day-marker"><span>此时</span></p>
+          <article class="welcome-message"><p>你好，我在。</p><p>不用从头说起，想到哪里就从哪里开始。</p></article>
+        </div>
+      </section>
+
+      <section class="composer" aria-label="输入新的内容">
+        <div id="attachment-tray" class="attachment-tray hidden" aria-live="polite"></div>
+        <div class="composer-row">
+          <button id="mode-button" class="mode-button" type="button" aria-label="更多聊天选项">＋</button>
+          <button id="image-button" class="composer-tool" type="button" aria-label="选择图片">▧</button>
+          <button id="voice-button" class="composer-tool" type="button" aria-label="录制语音">◉</button>
+          <input id="image-input" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+          <textarea id="message" maxlength="4000" placeholder="在这里，说说此刻…"></textarea>
+          <button id="reflect" class="send" type="button" aria-label="发送">↑</button>
+        </div>
+        <p id="voice-status" class="voice-status hidden" aria-live="polite"></p>
+        <div class="composer-actions"><button id="organize-button" class="organize-button hidden" type="button">整理这段</button><span id="privacy-note">文字会按你的模型设置处理；图片与语音不上传、不保存。</span></div>
+        <p id="error" class="error" aria-live="polite"></p>
+      </section>
+
+      <section id="mode-sheet" class="sheet hidden" aria-label="选择陪伴方式">
+        <div class="sheet-panel">
+          <p class="sheet-title">这一刻，想怎么聊？</p>
+          <button data-intent="heard" data-label="陪你听听">先听我说说 <span>不急着分析</span></button>
+          <button data-intent="resonance" data-label="懂懂感受">懂懂我的感受 <span>先接住情绪</span></button>
+          <button data-intent="sort_together" data-label="陪我理理">陪我理一理 <span>慢慢看清在意什么</span></button>
+          <button data-intent="uncertain" data-label="慢慢开始">我还说不清 <span>就从现在开始</span></button>
+        </div>
+      </section>
+
+      <section id="memory-sheet" class="sheet hidden" aria-label="资料与隐私">
+        <div class="sheet-panel">
+          <p class="sheet-title">资料与隐私</p>
+          <p class="sheet-copy">陪伴者名称和年龄段只用于本机对话设置。文字会按你的模型设置处理；图片和语音只显示在当前屏幕，关闭或刷新后不会保留。</p>
+          <label class="setting-toggle" for="enter-to-send"><input id="enter-to-send" type="checkbox">按 Enter 发送，Shift + Enter 换行</label>
+          <button id="clear-local" type="button">清除本机资料与回看</button>
+        </div>
+      </section>
+
+      <section id="profile-sheet" class="sheet hidden" aria-label="修改称呼">
+        <form id="rename-form" class="sheet-panel">
+          <p class="sheet-title">给陪伴者换个名字</p>
+          <input id="rename-input" maxlength="20" autocomplete="off" required>
+          <button type="submit">保存名字</button>
+        </form>
+      </section>
+
+      <details class="history">
+        <summary>回看我保存的反思</summary>
+        <div class="history-actions"><button id="review" class="quiet" type="button">回看</button><button id="refresh" class="quiet" type="button">刷新</button></div>
+        <div id="records" class="records"></div>
+      </details>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
